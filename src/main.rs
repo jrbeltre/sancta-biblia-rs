@@ -18,7 +18,9 @@ const TENUE: Color = Color::Rgb(122, 116, 104);
 const FONDO: Color = Color::Rgb(24, 22, 30);
 const FONDO_SELECCION: Color = Color::Rgb(56, 46, 36);
 /// Índice de Mateo: desde aquí empieza el Nuevo Testamento.
-const PRIMER_LIBRO_NT: usize = 39;
+const PRIMER_LIBRO_NT: usize = 46;
+/// Libros que vienen de la Biblia libre Latinoamericano (el resto es Reina-Valera 1909).
+const DEUTEROCANONICOS: [&str; 7] = ["TOB", "JDT", "1MA", "2MA", "WIS", "SIR", "BAR"];
 const ANCHO_LECTURA: u16 = 76;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -145,7 +147,7 @@ impl Lector {
         let [lateral, principal] =
             Layout::horizontal([Constraint::Length(28), Constraint::Fill(1)]).areas(cuerpo);
 
-        dibujar_cabecera(frame, cabecera);
+        dibujar_cabecera(frame, cabecera, self.libro());
         self.dibujar_libros(frame, lateral);
         self.dibujar_lectura(frame, principal);
         self.dibujar_pie(frame, pie);
@@ -260,12 +262,13 @@ impl Lector {
     }
 }
 
-fn dibujar_cabecera(frame: &mut Frame, area: Rect) {
+fn dibujar_cabecera(frame: &mut Frame, area: Rect, libro: &Libro) {
     frame.render_widget(
         Paragraph::new(Line::from(vec![" ✝  ".fg(ORO).bold(), "S A N T A   B I B L I A".fg(ORO).bold()])),
         area,
     );
-    frame.render_widget(Paragraph::new("Reina-Valera 1909 ".fg(TENUE).italic()).right_aligned(), area);
+    let edicion = if DEUTEROCANONICOS.contains(&libro.abrev) { "Biblia libre Latinoamericano " } else { "Reina-Valera 1909 " };
+    frame.render_widget(Paragraph::new(edicion.fg(TENUE).italic()).right_aligned(), area);
 }
 
 /// 23 → "²³"
@@ -302,6 +305,10 @@ mod tests {
     use super::*;
     use ratatui::{Terminal, backend::TestBackend};
 
+    fn indice(nombre: &str) -> usize {
+        libros().iter().position(|l| l.nombre == nombre).unwrap()
+    }
+
     fn teclas(lector: &mut Lector, codigos: &[KeyCode]) {
         for &c in codigos {
             lector.tecla(c);
@@ -336,7 +343,7 @@ mod tests {
         lector.tecla(KeyCode::Left);
         assert_eq!((lector.libro, lector.capitulo), (0, 0), "antes de Génesis 1 no hay nada");
 
-        lector.elegir_libro(PRIMER_LIBRO_NT - 1); // Malaquías, 4 capítulos
+        lector.elegir_libro(indice("Malaquías")); // 4 capítulos
         teclas(&mut lector, &[KeyCode::Right; 4]);
         assert_eq!((lector.libro().nombre, lector.capitulo), ("Mateo", 0));
         lector.tecla(KeyCode::Left);
@@ -350,7 +357,7 @@ mod tests {
     #[test]
     fn escribir_numero_y_enter_va_al_capitulo() {
         let mut lector = Lector::nuevo();
-        lector.elegir_libro(18); // Salmos
+        lector.elegir_libro(indice("Salmos"));
         teclas(&mut lector, &[KeyCode::Char('2'), KeyCode::Char('3'), KeyCode::Enter]);
         assert_eq!((lector.capitulo + 1, lector.foco), (23, Panel::Lectura));
         assert!(pantalla(&mut lector, 120, 30).contains("JEHOVÁ es mi pastor"));
@@ -359,7 +366,7 @@ mod tests {
     #[test]
     fn capitulo_que_no_existe_no_mueve_nada() {
         let mut lector = Lector::nuevo();
-        lector.elegir_libro(64); // Judas, 1 capítulo
+        lector.elegir_libro(indice("Judas")); // 1 capítulo
         teclas(&mut lector, &[KeyCode::Char('9'), KeyCode::Enter]);
         assert_eq!(lector.capitulo, 0);
         assert!(lector.numero.is_empty());
@@ -368,7 +375,7 @@ mod tests {
     #[test]
     fn desplazamiento_se_queda_dentro_del_texto() {
         let mut lector = Lector::nuevo();
-        lector.elegir_libro(18);
+        lector.elegir_libro(indice("Salmos"));
         teclas(&mut lector, &[KeyCode::Char('1'), KeyCode::Char('1'), KeyCode::Char('9'), KeyCode::Enter]);
         pantalla(&mut lector, 100, 20); // Salmo 119: no cabe, calcula el máximo
         assert!(lector.max_desplazamiento > 0);
@@ -378,6 +385,18 @@ mod tests {
         assert!(final_.contains("¹⁷⁶"), "el último versículo se ve al llegar al final");
         teclas(&mut lector, &[KeyCode::PageUp; 200]);
         assert_eq!(lector.desplazamiento, 0);
+    }
+
+    #[test]
+    fn de_nehemias_pasa_a_tobias_y_la_cabecera_cambia_de_edicion() {
+        let mut lector = Lector::nuevo();
+        lector.elegir_libro(indice("Nehemías"));
+        assert!(pantalla(&mut lector, 120, 30).contains("Reina-Valera 1909"));
+        teclas(&mut lector, &[KeyCode::Right; 13]);
+        assert_eq!((lector.libro().nombre, lector.capitulo), ("Tobías", 0));
+        let texto = pantalla(&mut lector, 120, 30);
+        assert!(texto.contains("Biblia libre Latinoamericano"));
+        assert!(texto.contains("Antiguo Testamento"));
     }
 
     #[test]

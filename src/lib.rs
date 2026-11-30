@@ -1,4 +1,5 @@
-//! La Santa Biblia, Reina-Valera 1909 (dominio público), como datos de Rust.
+//! La Santa Biblia católica (73 libros) como datos de Rust: Reina-Valera 1909 más los
+//! siete deuterocanónicos de la Biblia libre Latinoamericano, ambos de dominio público.
 //!
 //! ```
 //! let juan = biblia_rs::libro("Juan").unwrap();
@@ -36,15 +37,15 @@ pub struct Libro {
 
 impl Libro {
     /// Texto de un versículo, o `None` si el capítulo o el versículo no existen.
-    /// Tres versículos vienen vacíos en esta edición (Números 12:16 y 29:40, 1 Samuel 23:29):
-    /// devuelven `Some("")`.
+    /// Algunos versículos vienen vacíos en la fuente (Números 12:16 y 29:40, 1 Samuel 23:29 y
+    /// varios de Eclesiástico): devuelven `Some("")`.
     pub fn versiculo(&self, capitulo: usize, versiculo: usize) -> Option<&'static str> {
         let versiculos = self.capitulos.get(capitulo.checked_sub(1)?)?;
         versiculos.get(versiculo.checked_sub(1)?).copied()
     }
 }
 
-/// Los 66 libros en orden, de Génesis a Apocalipsis.
+/// Los 73 libros en orden católico, de Génesis a Apocalipsis.
 pub fn libros() -> &'static [Libro] {
     &texto::LIBROS
 }

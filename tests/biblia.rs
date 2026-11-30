@@ -1,10 +1,10 @@
 use biblia_rs::{libro, libros};
 
 #[test]
-fn tiene_66_libros_y_31102_versiculos() {
-    assert_eq!(libros().len(), 66);
+fn tiene_73_libros_y_35208_versiculos() {
+    assert_eq!(libros().len(), 73);
     let total: usize = libros().iter().flat_map(|l| l.capitulos).map(|c| c.len()).sum();
-    assert_eq!(total, 31102);
+    assert_eq!(total, 35208); // 31 102 de la RV1909 + 4106 deuterocanónicos
 }
 
 #[test]
@@ -47,4 +47,34 @@ fn referencias_que_no_existen_devuelven_none() {
 fn versiculos_vacios_de_la_fuente_se_conservan() {
     assert_eq!(libro("Números").unwrap().versiculo(12, 16), Some(""));
     assert_eq!(libro("1 Samuel").unwrap().versiculo(23, 29), Some(""));
+}
+
+#[test]
+fn orden_catolico_con_los_deuterocanonicos_en_su_sitio() {
+    let nombres: Vec<&str> = libros().iter().map(|l| l.nombre).collect();
+    let despues_de = |a: &str| nombres[nombres.iter().position(|n| *n == a).unwrap() + 1];
+    assert_eq!(despues_de("Nehemías"), "Tobías");
+    assert_eq!(despues_de("Tobías"), "Judit");
+    assert_eq!(despues_de("Judit"), "Ester");
+    assert_eq!(despues_de("Ester"), "1 Macabeos");
+    assert_eq!(despues_de("2 Macabeos"), "Job");
+    assert_eq!(despues_de("Cantares"), "Sabiduría");
+    assert_eq!(despues_de("Sabiduría"), "Eclesiástico");
+    assert_eq!(despues_de("Eclesiástico"), "Isaías");
+    assert_eq!(despues_de("Lamentaciones"), "Baruc");
+    assert_eq!(despues_de("Baruc"), "Ezequiel");
+    assert_eq!(despues_de("Malaquías"), "Mateo");
+}
+
+#[test]
+fn deuterocanonicos_tienen_su_texto() {
+    assert_eq!(libro("Sabiduría").unwrap().versiculo(3, 1).map(|v| v.starts_with("Pero las almas de los justos")), Some(true));
+    assert_eq!(libro("TOB").unwrap().capitulos.len(), 14);
+    assert_eq!(libro("2 macabeos").unwrap().capitulos.len(), 15);
+    // Baruc 6 es la Carta de Jeremías, como en las Biblias católicas.
+    assert!(libro("Baruc").unwrap().versiculo(6, 1).unwrap().starts_with("Copia de la carta que Jeremías"));
+    // Eclesiástico salta números que el griego no tiene: quedan vacíos para no correr la numeración.
+    let sir = libro("Eclesiástico").unwrap();
+    assert_eq!(sir.versiculo(26, 20), Some(""));
+    assert!(!sir.versiculo(26, 28).unwrap().is_empty());
 }

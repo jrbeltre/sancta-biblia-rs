@@ -1,26 +1,54 @@
 <div align="center">
 
-```
-            01000001
-            01001101
-01000001010011010100010101001110
-            01000101
-            01001110
-            01000001
-            01001101
-            01000101
-            01001110
+```text
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║               S A N C T A   B I B L I A   ·   M M X X V I                ║
+║                                                                          ║
+║                                 ╭──────╮                                 ║
+║            +                ╭───╯ ·  · ╰───╮                             ║
+║                             │ ·    ··    · │                  ·          ║
+║                             ╰─╮          ╭─╯                             ║
+║                               │ 01001001 │                               ║
+║      ·                        │ 01001110 │                               ║
+║                         ╲     │ 01010010 │     ╱                  +      ║
+║                           ╲   │ 01001001 │   ╱                           ║
+║               ╭────╮        ╲ │          │ ╱        ╭────╮               ║
+║               │    ╰──────────╯          ╰──────────╯    │               ║
+║             ╭─╯                  ╭────╮                  ╰─╮             ║
+║             │  ·     01001100   ╭╯ ·· ╰╮   01000100     ·  │             ║
+║             │ · ·    01010101   │  ΧΡ  │   01000101    · · │             ║
+║             │  ·     01011000   ╰╮ ·· ╭╯   01001001     ·  │             ║
+║             ╰─╮                  ╰────╯                  ╭─╯             ║
+║               │    ╭──────────╮          ╭──────────╮    │               ║
+║               ╰────╯        ╱ │          │ ╲        ╰────╯               ║
+║                           ╱   │ 01000001 │   ╲                           ║
+║                         ╱     │ 01001100 │     ╲                         ║
+║                               │ 01000101 │                               ║
+║       +                       │ 01001100 │                               ║
+║                               │ 01010101 │                     ·         ║
+║                               │ 01011001 │                               ║
+║                               │ 01000001 │                   +           ║
+║          ·                 ╭──┴──────────┴──╮                            ║
+║                        ╭───╯                ╰───╮                        ║
+║                    ╭───╯                        ╰───╮                    ║
+║                ────╯                                ╰────                ║
+║                                                                          ║
+║             I N R I   ·   L U X   D E I   ·   A L E L U Y A              ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
 ```
 
 # ✝ Sancta Biblia RS 🦀
 
-### *La Santa Biblia, Reina-Valera 1909, escrita bit a bit en Rust.*
+### *La Santa Biblia católica, 73 libros, escrita bit a bit en Rust.*
 #### Memory-safe por la gracia del Borrow Checker.
 
-![versículos](https://img.shields.io/badge/vers%C3%ADculos-31%20102-d4a85a?style=for-the-badge)
+![versículos](https://img.shields.io/badge/vers%C3%ADculos-35%20208-d4a85a?style=for-the-badge)
 ![unsafe](https://img.shields.io/badge/pecados%20(unsafe)-0-2ea44f?style=for-the-badge)
 ![no_std](https://img.shields.io/badge/no__std-ni%20la%20std%20necesita-6e5494?style=for-the-badge)
 ![decodificada](https://img.shields.io/badge/decodificada-en%20tiempo%20de%20gracia-b7410e?style=for-the-badge)
+![canon](https://img.shields.io/badge/canon-cat%C3%B3lico%20(73%20libros)-8b0000?style=for-the-badge)
 ![texto](https://img.shields.io/badge/texto-Dominio%20P%C3%BAblico%20(y%20Divino)-lightgrey?style=for-the-badge)
 
 **Ad Maiorem Ferris Gloriam**
@@ -40,8 +68,8 @@
 Hermanos y hermanas en `Ok(())`:
 
 Durante siglos la Palabra se copió a mano, después en imprenta, después en PDF.
-**Hoy la copiamos en binario.** Cada una de las letras de los **66 libros** y los
-**31 102 versículos** está escrita en `src/texto.rs` como un byte en unos y ceros:
+**Hoy la copiamos en binario.** Cada una de las letras de los **73 libros** del canon católico
+y sus **35 208 versículos** está escrita en `src/texto.rs` como un byte en unos y ceros:
 
 ```rust
 bin(&[0b01000101,0b01001110,0b00100000,0b01100101,0b01101100, /* … */]),
@@ -61,17 +89,17 @@ cargo run --release
 ```
  ✝  S A N T A   B I B L I A                                          Reina-Valera 1909
 ╭─── Antiguo Testamento ───╮╭──────────────────── Salmos · Capítulo 23 ────────────────────╮
-│  Esdras             10   ││                                                              │
-│  Nehemías           13   ││  ¹ Salmo de David. JEHOVÁ es mi pastor; nada me faltará.     │
-│  Ester              10   ││  ² En lugares de delicados pastos me hará yacer: junto á     │
+│  Ester              10   ││                                                              │
+│  1 Macabeos         16   ││  ¹ Salmo de David. JEHOVÁ es mi pastor; nada me faltará.     │
+│  2 Macabeos         15   ││  ² En lugares de delicados pastos me hará yacer: junto á     │
 │  Job                42   ││  aguas de reposo me pastoreará.                              │
 │❯ Salmos            150   ││  ³ Confortará mi alma; guiaráme por sendas de justicia por   │
 │  Proverbios         31   ││  amor de su nombre.                                          │
 │  Eclesiastés        12   ││  ⁴ Aunque ande en valle de sombra de muerte, no temeré mal   │
 │  Cantares            8   ││  alguno; porque tú estarás conmigo: tu vara y tu cayado me   │
-│  Isaías             66   ││  infundirán aliento.                                         │
-│  Jeremías           52   ││                                                              │
-│  Lamentaciones       5   ││  23 de 150  ─────────────────────────────────────            │
+│  Sabiduría          19   ││  infundirán aliento.                                         │
+│  Eclesiástico       51   ││                                                              │
+│  Isaías             66   ││  23 de 150  ─────────────────────────────────────            │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────────────────╯
         ↑↓  elegir libro   Enter  leer   ←→  capítulo   1-9  ir a capítulo   q  salir
 ```
@@ -83,7 +111,7 @@ de versículo en superíndice, como en las Biblias de verdad.
 |---|---|
 | `↑` `↓` | Elegir libro, o desplazarse por el capítulo |
 | `Enter` | Entrar a leer |
-| `←` `→` | Capítulo anterior / siguiente (de Malaquías pasa a Mateo, como Dios manda) |
+| `←` `→` | Capítulo anterior / siguiente (de Nehemías pasa a Tobías y de Malaquías a Mateo, como manda la Nova Vulgata) |
 | `2` `3` `Enter` | Ir directo al capítulo 23 |
 | `Espacio` / `Re Pág` | Avanzar o retroceder de 10 en 10 |
 | `Tab` / `Esc` | Cambiar de panel / volver a los libros |
@@ -150,7 +178,7 @@ La Palabra ya fue revelada durante la compilación.
 **3. El milagro del `no_std`.** La biblioteca no depende ni de la biblioteca estándar de Rust.
 Vive de fe, de `core` y de nada más.
 
-**4. La penitencia (sí, hay costo).** `src/texto.rs` pesa **43,8 MB** de unos y ceros.
+**4. La penitencia (sí, hay costo).** `src/texto.rs` pesa **49,9 MB** de unos y ceros.
 Compilar desde cero tarda unos 17 segundos y pide unos 2,4 GB de RAM.
 Considéralo tu ayuno de Cuaresma. Después queda en caché y no vuelve a compilarse.
 
@@ -158,7 +186,7 @@ Considéralo tu ayuno de Cuaresma. Después queda en caché y no vuelve a compil
 
 ```mermaid
 flowchart LR
-    A["📜 Texto RV1909<br/>datos/spaRV1909_vpl.txt"] -->|herramientas/generar.rs| B["0️⃣1️⃣ Bytes en binario<br/>src/texto.rs"]
+    A["📜 RV1909 + deuterocanónicos<br/>datos/*_vpl.txt"] -->|herramientas/generar.rs| B["0️⃣1️⃣ Bytes en binario<br/>src/texto.rs"]
     B -->|"const fn bin()<br/>en tiempo de compilación"| C["✝ &'static str<br/>validado UTF-8"]
     C -->|cargo run --release| D["⛪ El templo<br/>(la TUI)"]
     B -.->|"un bit pecador"| E["🔥 error[E0080]<br/>no compila"]
@@ -170,12 +198,12 @@ flowchart LR
 let juan = biblia_rs::libro("Juan").unwrap();          // también "juan" o "JOH"
 assert!(juan.versiculo(3, 16).unwrap().starts_with("Porque de tal manera amó Dios al mundo"));
 
-for libro in biblia_rs::libros() {                     // los 66, de Génesis a Apocalipsis
+for libro in biblia_rs::libros() {                     // los 73, de Génesis a Apocalipsis
     println!("{}: {} capítulos", libro.nombre, libro.capitulos.len());
 }
 ```
 
-- `libros()` → los 66 libros en orden.
+- `libros()` → los 73 libros en orden católico (Tobías después de Nehemías, Baruc después de Lamentaciones…).
 - `libro(nombre)` → busca por nombre en español o abreviatura, sin importar mayúsculas (también con tildes: «ÉXODO» = «éxodo»).
 - `Libro::versiculo(capitulo, versiculo)` → `Option<&'static str>`, contando desde 1.
 
@@ -194,23 +222,30 @@ rustc -O herramientas/generar.rs -o target/generar && target/generar
 cargo test
 ```
 
-Catorce tests, de comportamiento: conteos, versículos conocidos, búsqueda, navegación del lector y lo que de verdad se dibuja en pantalla.
+Diecisiete tests, de comportamiento: conteos, versículos conocidos, búsqueda, navegación del lector y lo que de verdad se dibuja en pantalla.
 
 ## 😇 Confesión (herejías conocidas)
 
 Este proyecto confiesa sus pecados, porque *«el que encubre sus pecados, no prosperará»* (Proverbios 28:13):
 
-- **Canon de 66 libros.** La Reina-Valera 1909 es una traducción protestante. La Biblia católica tiene **73**:
-  faltan los deuterocanónicos (Tobías, Judit, Sabiduría, Eclesiástico, Baruc, 1 y 2 Macabeos)
-  y las partes griegas de Ester y Daniel. Están en el backlog, esperando a quien traiga una fuente de dominio público.
-  Se aceptan PR, con su debida absolución.
-- **Tres versículos vacíos.** Números 12:16, Números 29:40 y 1 Samuel 23:29 vienen vacíos en esta edición,
+- **Dos traducciones en un solo canon.** La Reina-Valera 1909 es protestante y no trae los deuterocanónicos.
+  Tobías, Judit, 1 y 2 Macabeos, Sabiduría, Eclesiástico y Baruc vienen de la **Biblia libre Latinoamericano**,
+  una traducción moderna que sus autores todavía llaman *borrador*. Por eso esos siete libros no dicen «vió» ni «á»:
+  se nota el salto de siglo. El lector avisa en la cabecera qué edición estás leyendo.
+- **Faltan las partes griegas de Ester y Daniel** (la oración de Ester, Susana, Bel y el dragón).
+  Siguen en el backlog. Se aceptan PR, con su debida absolución.
+- **Eclesiástico salta números.** La fuente no trae algunos versículos que solo están en la Vulgata latina
+  (por ejemplo 26:20-27). Quedan vacíos para no correr la numeración de los demás.
+- **Versículos vacíos.** Números 12:16, Números 29:40 y 1 Samuel 23:29 vienen vacíos en la RV1909,
   porque su texto va unido al versículo de al lado. El lector lo dice con honestidad: *(sin texto en esta edición)*.
-- **Ortografía de 1909.** «Fué», «vió», «á». No es un bug: es la reverencia por el original.
+- **Ortografía de 1909.** «Fué», «vió», «á» en los 66 libros de la RV. No es un bug: es la reverencia por el original.
 
 ## 📿 Fuente
 
-Texto: **Santa Biblia — Reina Valera 1909**, dominio público, tomado de [eBible.org](https://ebible.org/Scriptures/).
+- **Santa Biblia — Reina Valera 1909**, dominio público: los 66 libros protocanónicos.
+- **Biblia libre Latinoamericano** (borrador), dominio público: los 7 deuterocanónicos.
+
+Ambas tomadas de [eBible.org](https://ebible.org/Scriptures/). El orden de los libros es el de la Nova Vulgata, la Biblia oficial del Vaticano.
 
 ## ⚖️ Licencia
 
