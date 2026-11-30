@@ -212,6 +212,11 @@ Este proyecto confiesa sus pecados, porque *«el que encubre sus pecados, no pro
 
 Texto: **Santa Biblia — Reina Valera 1909**, dominio público, tomado de [eBible.org](https://ebible.org/Scriptures/).
 
+## ⚖️ Licencia
+
+El código está bajo licencia [MIT](LICENSE): úsalo, cópialo y predícalo libremente.
+El texto bíblico es de dominio público, como la Palabra debe ser.
+
 ---
 
 <div align="center">
